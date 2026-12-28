@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Abfallkalender Gemeinde Wilnsdorf 2027</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Abfallkalender">
+<meta name="theme-color" content="#36393d">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#17191c,#f1f2f3);--soft:light-dark(#5c6167,#a9afb6);--line:light-dark(#dcdfe2,#33373c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0}
+.w{max-width:960px;margin:auto;padding:0 max(5vw,16px)}
+button,select{font:600 16px Barlow,system-ui,sans-serif;min-height:46px;border-radius:10px;cursor:pointer}
+:focus-visible{outline:3px solid #0a84ff;outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#hero{background:#4b4f55;color:#fff;transition:background .3s}
+#hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:end;gap:16px;padding-top:24px;min-height:350px}
+#hero .t{align-self:center;padding-bottom:28px}#hero h1{font-size:21px;font-weight:600}
+#when{font:700 clamp(46px,12vw,92px)/.95 "Barlow Condensed","Arial Narrow",sans-serif;margin:16px 0 10px}
+#what{font-size:clamp(20px,4.5vw,28px);font-weight:600;line-height:1.2;margin:0}#date{margin:6px 0 0}
+#bins{display:flex;justify-content:center;align-items:end}#bins svg{display:block;width:100%;max-width:210px;height:auto}#bins svg+svg{margin-left:-14%}
+</style>
+<header id="hero"><div class="w"><div class="t"><h1>Abfallkalender Gemeinde Wilnsdorf 2027</h1><p id="when"></p><p id="what"></p><p id="date"></p></div><div id="bins" aria-hidden="true"></div></div></header>
+<style>
+#filter{display:flex;flex-wrap:wrap;gap:8px;padding:22px 0 6px}
+#filter button{border:2px solid var(--c);background:var(--c);color:#fff;padding:0 14px}
+#filter button[aria-pressed=false]{background:none;color:var(--soft);border-color:var(--line);text-decoration:line-through}
+.m{display:grid;grid-template-columns:130px minmax(0,1fr);padding:22px 0;border-bottom:1px solid var(--line)}
+.m h2{font-size:30px}.m ul{list-style:none;margin:0;padding:0}
+.m li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;padding:7px 0;align-items:start}
+.m time{font-weight:600;padding-top:3px;white-space:nowrap}.m li.old{opacity:.5}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.tags b{background:var(--c);color:#fff;font-weight:600;border-radius:7px;padding:3px 11px}
+.tags i{font-style:normal;font-weight:600}.tags small{font-size:15px;color:var(--soft);flex-basis:100%}
+#past{background:none;border:0;color:var(--ink);text-decoration:underline;padding:0;margin-top:8px}
+@media(max-width:600px){.m{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+<main class="w"><div id="filter" role="group" aria-label="Abfallarten ein- und ausblenden"></div><button id="past" hidden></button><div id="list"></div></main>
+<style>
+#rem{background:light-dark(#f0f1f2,#1f2226);margin-top:36px;padding:36px 0}#rem h2{font-size:34px}#rem p{max-width:62ch;margin:10px 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#hour{background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:0 10px}#save{background:var(--ink);color:var(--bg);border:0;padding:0 20px}
+#test{background:none;color:var(--ink);border:2px solid var(--line);padding:0 16px}#rem #msg{min-height:1.5em;margin:12px 0 0}footer{padding:20px 0 40px;color:var(--soft);font-size:15px}
+</style>
+<section id="rem"><div class="w"><h2>Am Vorabend erinnern lassen</h2>
+<p id="info">Speichere die Termine im Handy-Kalender. Der erinnert dich dann am Abend vor jeder Abfuhr. Es werden nur die Abfallarten übernommen, die oben eingeschaltet sind.</p>
+<div class="row"><label for="hour">Uhrzeit</label><select id="hour"><option value="17">17:00</option><option value="18" selected>18:00</option><option value="19">19:00</option><option value="20">20:00</option><option value="21">21:00</option></select><button id="save">Kalenderdatei speichern</button><button id="test" hidden>Test senden</button></div><p id="msg" role="status"></p></div></section>
+<footer class="w">Private Web-App, kein offizielles Angebot der Gemeinde. Termine aus dem Abfallkalender 2027 der Gemeinde Wilnsdorf, Bezirk Wilnsdorf. Spätere Änderungen der Gemeinde erscheinen hier nicht automatisch.</footer>
+<script>
+{
+const D={"2027-01-04":["Restmüll"],"2027-01-11":["Biomüll","Leichtstoffe"],"2027-01-18":["Papier"],"2027-01-25":["Biomüll"],"2027-02-01":["Restmüll"],"2027-02-08":["Biomüll","Leichtstoffe"],"2027-02-15":["Papier"],"2027-02-17":["Elektrokleingeräte"],"2027-02-19":["Anmeldeschluss"],"2027-02-22":["Biomüll"],"2027-03-01":["Restmüll"],"2027-03-08":["Biomüll","Leichtstoffe"],"2027-03-15":["Papier"],"2027-03-20":["Biomüll"],"2027-03-30":["Restmüll"],"2027-04-05":["Biomüll","Leichtstoffe"],"2027-04-12":["Papier"],"2027-04-19":["Biomüll"],"2027-04-26":["Restmüll"],"2027-05-03":["Biomüll","Leichtstoffe"],"2027-05-10":["Papier"],"2027-05-18":["Biomüll"],"2027-05-24":["Restmüll"],"2027-05-31":["Biomüll","Leichtstoffe"],"2027-06-05":["Schadstoffe"],"2027-06-07":["Papier"],"2027-06-14":["Biomüll"],"2027-06-21":["Restmüll"],"2027-06-28":["Biomüll","Leichtstoffe"],"2027-07-05":["Papier"],"2027-07-12":["Biomüll"],"2027-07-19":["Restmüll"],"2027-07-26":["Biomüll","Leichtstoffe"],"2027-08-02":["Papier"],"2027-08-09":["Biomüll"],"2027-08-16":["Restmüll"],"2027-08-23":["Biomüll","Leichtstoffe"],"2027-08-30":["Papier"],"2027-09-06":["Biomüll"],"2027-09-08":["Elektrokleingeräte"],"2027-09-13":["Restmüll"],"2027-09-20":["Biomüll","Leichtstoffe"],"2027-09-27":["Papier"],"2027-10-01":["Anmeldeschluss"],"2027-10-04":["Biomüll"],"2027-10-11":["Restmüll"],"2027-10-18":["Biomüll","Leichtstoffe"],"2027-10-25":["Papier"],"2027-11-02":["Biomüll"],"2027-11-06":["Schadstoffe"],"2027-11-08":["Restmüll"],"2027-11-15":["Biomüll","Leichtstoffe"],"2027-11-22":["Papier"],"2027-11-29":["Biomüll"],"2027-12-06":["Restmüll"],"2027-12-13":["Biomüll","Leichtstoffe"],"2027-12-18":["Papier"],"2027-12-27":["Biomüll"]};
+const T={
+'Restmüll':{c:'#4b4f55'},'Biomüll':{c:'#7d4e1d'},'Papier':{c:'#0067b8'},'Leichtstoffe':{c:'#087a3b'},
+'Schadstoffe':{c:'#c4161c',n:'Schadstoffe und Elektrokleingeräte',p:'09:00–10:30 Busbahnhof Höhwäldchen\n11:00–12:30 Schulzentrum Rudersdorf, Dillenburger Straße\n13:00–14:30 Altenheim/Busbahnhof Niederdielfen, Augraben'},
+'Elektrokleingeräte':{c:'#a34a00',p:'Sammlung am Museumsparkplatz'},
+'Anmeldeschluss':{c:'#6b5c00',n:'Anmeldeschluss Astschnitt',p:'Abholtermine werden danach gesondert mitgeteilt'}};
+const $=i=>document.getElementById(i),nm=a=>T[a].n||a,MON='Januar Februar März April Mai Juni Juli August September Oktober November Dezember'.split(' '),
+WT='Sonntag Montag Dienstag Mittwoch Donnerstag Freitag Samstag'.split(' '),BIN=['Restmüll','Biomüll','Papier','Leichtstoffe'];
+const dt=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},p2=n=>String(n).padStart(2,'0');
+const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let off=get('off',[]),showOld=false;
+const sel=()=>Object.keys(D).sort().map(k=>[k,D[k].filter(a=>!off.includes(a))]).filter(x=>x[1].length);
+const bin=a=>`<svg viewBox="0 0 200 260"><ellipse cx="104" cy="250" rx="84" ry="9" fill="#0005"/><circle cx="154" cy="232" r="20" fill="#16181a"/><circle cx="154" cy="232" r="8" fill="#8b9096"/><path d="M28 62H172L156 244Q155 250 148 250H52Q45 250 44 244Z" fill="${T[a].c}"/><path d="M128 62H172L156 244Q155 250 148 250H122Z" fill="#0003"/><path d="M28 62H172L170 80H30Z" fill="#0004"/><path d="M36 40Q38 22 58 22H146Q166 22 170 40Z" fill="${T[a].c}"/><path d="M36 40Q38 22 58 22H146Q166 22 170 40Z" fill="#fff3"/><rect x="18" y="40" width="166" height="24" rx="8" fill="${T[a].c}"/><rect x="18" y="40" width="166" height="24" rx="8" fill="#fff2"/><path d="M50 98L62 226M84 98L88 226" stroke="#fff3" stroke-width="6" stroke-linecap="round"/><path d="M28 62H172L156 244Q155 250 148 250H52Q45 250 44 244Z" fill="none" stroke="#fff5" stroke-width="2"/></svg>`;
+// In der Android-App übernimmt die App die Erinnerungen (siehe android-app).
+const APP=window.AndroidApp;
+function sync(){if(APP)APP.setPlan(sel().map(([k,v])=>[k,v.map(nm).join(' und '),v.map(a=>T[a].p).filter(Boolean).join('\n').replace(/\n/g,'¦')].join('\t')).join('\n'),+$('hour').value)}
+function native(){const on=APP.active();$('info').textContent='Die App meldet sich am Abend vor jeder Abfuhr. Erinnert wird nur an die Abfallarten, die oben eingeschaltet sind.';
+ $('save').textContent=on?'Erinnerungen ausschalten':'Erinnerungen einschalten';$('test').hidden=!on;$('msg').textContent=on?'Erinnerungen sind eingeschaltet.':'Erinnerungen sind ausgeschaltet.'}
+function render(){
+ const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),all=sel(),next=all.find(x=>dt(x[0])>=t0);
+ $('filter').innerHTML=Object.keys(T).map(a=>`<button id="f-${a}" data-a="${a}" style="--c:${T[a].c}" aria-pressed="${!off.includes(a)}">${nm(a)}</button>`).join('');
+ if(next){const d=dt(next[0]),n=Math.round((d-t0)/864e5);
+  $('when').textContent=n==0?'Heute':n==1?'Morgen':`In ${n} Tagen`;$('what').textContent=next[1].map(nm).join(' und ');
+  $('date').textContent=`${WT[d.getDay()]}, ${d.getDate()}. ${MON[d.getMonth()]}`;$('hero').style.background=`color-mix(in srgb,${T[next[1][0]].c} 72%,#000)`;
+  $('bins').innerHTML=next[1].filter(a=>BIN.includes(a)).map(bin).join('');
+ }else{$('when').textContent=all.length?'Jahr geschafft':'Nichts gewählt';$('what').textContent=all.length?'Für 2027 stehen keine Abfuhren mehr an.':'Schalte unten mindestens eine Abfallart ein.';$('date').textContent='';$('bins').innerHTML='';$('hero').style.background='#4b4f55'}
+ const old=all.filter(x=>dt(x[0])<t0).length;$('past').hidden=!old;$('past').textContent=showOld?'Vergangene Termine ausblenden':`${old} vergangene Termine anzeigen`;
+ $('list').innerHTML=MON.map((m,i)=>{const r=all.filter(x=>dt(x[0]).getMonth()==i&&(showOld||dt(x[0])>=t0));
+  return r.length?`<section class="m"><h2>${m}</h2><ul>${r.map(([k,v])=>{const d=dt(k),b=v.some(a=>BIN.includes(a))&&d.getDay()!=1;
+   return `<li class="${d<t0?'old':''}"><time datetime="${k}">${WT[d.getDay()].slice(0,2)} ${p2(d.getDate())}.${p2(i+1)}.</time><div class="tags">${v.map(a=>`<b style="--c:${T[a].c}">${nm(a)}</b>`).join('')}${b?`<i>${WT[d.getDay()]} statt Montag</i>`:''}${v.filter(a=>T[a].p).map(a=>`<small>${T[a].p.replace(/\n/g,'<br>')}</small>`).join('')}</div></li>`}).join('')}</ul></section>`:''}).join('');
+}
+function ics(h){
+ const esc=s=>s.replace(/([\\,;])/g,'\\$1').replace(/\n/g,'\\n'),fold=s=>s.match(/.{1,55}/gu).join('\r\n '),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Abfallkalender Gemeinde Wilnsdorf 2027//DE','CALSCALE:GREGORIAN','X-WR-CALNAME:Abfallkalender Gemeinde Wilnsdorf 2027'];
+ for(const[k,v]of sel()){const d=dt(k);d.setDate(d.getDate()-1);const s=`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}T${p2(h)}`;
+  L.push('BEGIN:VEVENT',`UID:${k}@muellkalender-wilnsdorf`,'DTSTAMP:20261228T080000Z',`DTSTART:${s}0000`,`DTEND:${s}1500`,'SUMMARY:'+esc('Morgen: '+v.map(nm).join(' und ')));
+  const p=v.map(a=>T[a].p).filter(Boolean).join('\n');if(p)L.push('DESCRIPTION:'+esc(p));
+  L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Abfuhr morgen','TRIGGER:PT0S','END:VALARM','END:VEVENT')}
+ return[...L,'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n'}
+if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js');
+$('filter').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;off=off.includes(a)?off.filter(x=>x!=a):[...off,a];put('off',off);render();$('f-'+a).focus();sync()};
+$('past').onclick=()=>{showOld=!showOld;render()};
+const hr=String(get('hour',18));if([...$('hour').options].some(o=>o.value==hr))$('hour').value=hr;
+$('hour').onchange=()=>{put('hour',$('hour').value);sync()};
+$('save').onclick=async()=>{
+ if(APP)return APP.setActive(!APP.active());
+ if(!sel().length)return $('msg').textContent='Schalte oben zuerst mindestens eine Abfallart ein.';
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics(+$('hour').value)],{type:'text/calendar'}));a.download='Abfallkalender-Gemeinde-Wilnsdorf-2027.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);$('msg').textContent='Öffne jetzt die gespeicherte Datei, um die Termine zu übernehmen.'}
+ catch{$('msg').textContent='Die Datei wurde nicht gespeichert. Tippe noch einmal auf den Knopf.'}};
+render();if(APP){sync();native();window.nativeRefresh=()=>{render();native()};$('test').onclick=()=>APP.test()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});setInterval(()=>{if(new Date().getHours()==0)render()},18e5);
+}
+</script></body></html>
